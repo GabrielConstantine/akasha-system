@@ -96,21 +96,6 @@ O dano mínimo é 10 (habilidades com chance base de 80% ou mais) e sobe quanto 
 - Ranking de partida: Ferro ≤10, Bronze ≤20, Prata ≤50, Ouro ≤70, Platina ≤80, Diamante ≤90, Lendário ≤100, Imortal >100.
 - Ranking de herói (por XP): Ferro ≤500, Bronze ≤1000, Prata ≤2500, Ouro ≤4000, Platina ≤7000, Diamante ≤10000, Ascendente ≤12000, Imortal ≤15000, Radiante >15000.
 
-### Próximos passos sugeridos
-
-1. Combates por turnos contra inimigos, usando a vida, o dano e a iniciativa que já existem na ficha.
-2. Evolução de nível com o XP.
-3. Inventário e loot ao vencer.
-4. Ranking entre jogadores (`GET /api/ranking`).
-5. Trocar o JSON por SQLite quando houver mais de um servidor.
-
-## Correções no Detona Ralph
-
-- A troca de personagens agora acelera de fato aos 50 segundos (o `setInterval` original nunca mudava de velocidade).
-- Após cada clique os personagens se reembaralham, evitando clicar várias vezes no Ralph parado.
-- Os listeners de clique não se acumulam a cada nova partida, e o fim de jogo não dispara `alert` duplicado.
-- Resultado com estatísticas e histórico, salvo no usuário.
-
 ## Estrutura
 
 ```
@@ -133,23 +118,3 @@ test/              testes com node:test
 | POST | `/api/rpg/ranked-match`, `/api/rpg/reset` | Rankeada e reinício da ficha (rola atributos novos) |
 
 Senhas são guardadas com `scrypt` e salt. Dados ficam em `data/*.json`, ignorados pelo Git.
-
-## Publicar no GitHub
-
-O projeto precisa de Node.js em execução, então o GitHub Pages sozinho não serve. Suba o repositório normalmente (`git init`, `git add .`, `git push`) e rode em Render, Railway, Fly.io ou uma VPS com `npm start`. A variável `PORT` já é respeitada. Em hospedagens com disco efêmero, os JSON em `data/` são perdidos a cada deploy.
-
-Imagens dos personagens pertencem aos respectivos detentores (Jujutsu Kaisen e Disney) e são usadas aqui apenas de forma ilustrativa.
-
-## Convenções de código
-
-A estrutura do código é toda em inglês: variáveis, funções, campos JSON, rotas da API e das páginas, nomes de arquivos e pastas, ids, atributos `data-*`, classes e variáveis CSS (em `kebab-case`, como `rpg-result`). O conteúdo é em português: textos exibidos ao usuário, mensagens de erro, comentários, nomes de classes de personagem, habilidades e ranks. Quando um texto em português precisa de uma chave em inglês, usa-se um mapa, por exemplo `ATTRIBUTE_LABELS` em `public/js/rpg.js`.
-
-O CSS segue o formato: um seletor por bloco, uma declaração por linha, indentação de 4 espaços e `@media` com as regras aninhadas e indentadas.
-
-## Migração
-
-Contas criadas antes desta versão usavam e-mail e nomes de campo em português, e por isso não são compatíveis. Apague `data/users.json` e `data/sessions.json` e cadastre de novo.
-
-## Responsividade e capas
-
-Grade do hub fluida (`auto-fit`), capas com `object-fit: cover` preenchendo todo o card sem ultrapassá-lo, fonte fluida, `dvh` no lugar de `vh`, barra superior adaptada ao celular e tabuleiro de 10 colunas em celular deitado.
