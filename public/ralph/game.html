@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detona Ralph</title>
+  <link rel="icon" href="/img/ralph/icon.png">
+  <link rel="stylesheet" href="/css/akasha.css">
+  <link rel="stylesheet" href="/css/memory.css">
+  <link rel="stylesheet" href="/css/ralph.css">
+</head>
+<body class="ralph">
+<header id="topbar"></header>
+<div class="hud">
+  <div>Tempo <b id="time-left">90</b></div>
+  <div>Pontos <b id="points">0</b></div>
+  <div><img src="/img/ralph/player.png" alt="Vidas"><b id="lives">x3</b></div>
+  <button class="btn" id="btn-play" type="button">Jogar</button>
+</div>
+<main class="arena"><div class="windows" id="windows-grid" aria-label="Janelas do prédio"></div></main>
+
+<section class="screen open" id="start-screen" role="dialog" aria-labelledby="start-title">
+  <div class="box">
+    <h2 id="start-title">Detona Ralph</h2>
+    <p id="start-text"></p>
+    <ul>
+      <li>Clique no Ralph: +1 ponto.</li>
+      <li>Outro personagem: -1 vida.</li>
+      <li>Conserta Felix Jr: -1,5 vida.</li>
+      <li>A cada 10 pontos você recupera 1 vida (máx. 3).</li>
+      <li>Os personagens trocam de lugar mais rápido nos últimos 50 segundos.</li>
+    </ul>
+    <div class="actions"><button class="btn" id="btn-start" type="button">Começar</button><a class="btn ghost" href="/hub">Projetos</a></div>
+  </div>
+</section>
+
+<section class="screen" id="end-screen" role="dialog" aria-labelledby="end-title">
+  <div class="box">
+    <h2 id="end-title"></h2>
+    <p id="end-subtitle"></p>
+    <p class="record" id="end-record" hidden></p>
+    <dl class="stats" id="end-stats"></dl>
+    <dl class="stats" id="end-history"></dl>
+    <p class="notice" id="end-error" hidden></p>
+    <div class="actions"><button class="btn" id="btn-play-again" type="button">Jogar de novo</button><a class="btn ghost" href="/hub">Projetos</a></div>
+  </div>
+</section>
+<audio id="music" loop></audio>
+<script src="/js/common.js"></script>
+<script src="/js/ralph.js"></script>
+</body>
+</html>

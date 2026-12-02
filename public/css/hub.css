@@ -1,0 +1,94 @@
+.volumes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 1.2rem;
+}
+
+.volume {
+    display: flex;
+    flex-direction: column;
+    background: var(--ink-2);
+    border: 1px solid var(--ink-3);
+    border-radius: var(--radius);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .15s, transform .15s;
+}
+
+.volume:hover {
+    border-color: var(--gilt);
+    transform: translateY(-3px);
+}
+
+.volume .cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 240px;
+    overflow: hidden;
+}
+
+.volume .cover img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+}
+
+.cover-rpg {
+    background: radial-gradient(circle at 50% 60%, #4b3a14, var(--ink-2));
+}
+
+.cover-memory {
+    background: linear-gradient(120deg, #4a1a22, #1d2a4d);
+}
+
+.cover-ralph {
+    background: linear-gradient(120deg, #6b5a0d, #7a2a12);
+}
+
+.volume .content {
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    flex: 1;
+}
+
+.volume h2 {
+    font-size: 1.3rem;
+}
+
+.volume p {
+    color: var(--vellum-dim);
+    font-size: .98rem;
+}
+
+.volume .footer {
+    margin-top: auto;
+    padding-top: .8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    color: var(--vellum-dim);
+    font-size: .92rem;
+}
+
+.volume .footer b {
+    color: var(--gilt);
+    font-size: 1.15rem;
+}
+
+@media (max-width: 420px) {
+    .volume .content {
+        padding: 1rem;
+    }
+
+    .volume h2 {
+        font-size: 1.15rem;
+    }
+}

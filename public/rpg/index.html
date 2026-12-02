@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akasha RPG</title>
+  <link rel="icon" href="/img/ralph/icon.png">
+  <link rel="stylesheet" href="/css/akasha.css">
+  <link rel="stylesheet" href="/css/rpg.css">
+</head>
+<body>
+<header id="topbar"></header>
+<main class="page">
+  <h1>Akasha RPG</h1>
+  <p class="lede">Cada rankeada sorteia uma habilidade da sua classe e rola um d20 somado ao modificador do atributo. Passou da dificuldade, causou o dano da habilidade.</p>
+  <div class="rpg">
+    <section class="panel sheet" aria-labelledby="sheet-title">
+      <h2 id="sheet-title">Ficha do herói</h2>
+      <div class="name" id="sheet-name"></div>
+      <div class="subtitle" id="sheet-subtitle"></div>
+      <div class="ranks">
+        <div><small>Ranking de herói</small><b id="sheet-hero-rank"></b></div>
+        <div><small>Ranking de partida</small><b id="sheet-match-rank"></b></div>
+        <div><small>XP</small><b id="sheet-xp"></b></div>
+        <div><small>Aproveitamento</small><b id="sheet-win-rate"></b></div>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Progresso para o próximo rank" aria-valuemin="0" aria-valuemax="100" id="sheet-progress-bar"><i></i></div>
+      <p class="progress" id="sheet-progress-text"></p>
+      <div class="ranks">
+        <div><small>Vida máxima</small><b id="sheet-health"></b></div>
+        <div><small>Iniciativa</small><b id="sheet-initiative"></b></div>
+        <div><small>Vitórias</small><b id="sheet-wins"></b></div>
+        <div><small>Derrotas</small><b id="sheet-losses"></b></div>
+      </div>
+      <h3>Atributos (4d6)</h3>
+      <div class="attributes" id="sheet-attributes"></div>
+      <h3>Habilidades</h3>
+      <ul class="skills" id="sheet-skills"></ul>
+    </section>
+
+    <section class="panel rpg-arena" aria-labelledby="arena-title">
+      <h2 id="arena-title">Rankeada</h2>
+      <button class="btn grande" id="btn-ranked" type="button">Jogar rankeada</button>
+      <div class="rpg-result" id="match-result" aria-live="polite"><span>Jogue sua primeira rankeada.</span></div>
+      <h3>Últimas partidas</h3>
+      <ul class="history" id="match-history"></ul>
+      <div class="rpg-footer">
+        <a class="btn ghost" href="/hub">Projetos</a>
+        <button class="btn danger" id="btn-reset" type="button">Reiniciar ficha</button>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="/js/common.js"></script>
+<script src="/js/rpg.js"></script>
+</body>
+</html>

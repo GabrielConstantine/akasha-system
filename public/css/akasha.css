@@ -1,0 +1,263 @@
+@import url('https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cinzel:wght@500;700&display=swap');
+:root {
+    --ink: #171433;
+    --ink-2: #221e4a;
+    --ink-3: #302b66;
+    --vellum: #efe6d2;
+    --vellum-dim: #b8afc9;
+    --gilt: #d6a84f;
+    --jade: #4cb08a;
+    --cinnabar: #d9534b;
+    --radius: 10px;
+    --display: 'Cinzel', 'Trajan Pro', Georgia, serif;
+    --body: 'Alegreya Sans', 'Segoe UI', system-ui, sans-serif;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--ink);
+    color: var(--vellum);
+    font: 400 clamp(16px, 15.2px + .2vw, 18px)/1.45 var(--body);
+    overflow-wrap: break-word;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+h1, h2, h3 {
+    font-family: var(--display);
+    font-weight: 700;
+    letter-spacing: .02em;
+    line-height: 1.15;
+}
+
+a {
+    color: var(--gilt);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button, input, select {
+    font: inherit;
+    color: inherit;
+}
+
+/* Evita o atraso de toque e o zoom por toque duplo nos botões e cartas. */
+button, .btn, [role="tab"], a.theme, a.volume {
+    touch-action: manipulation;
+}
+
+:focus-visible {
+    outline: 3px solid var(--gilt);
+    outline-offset: 2px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5em;
+    padding: .65em 1.2em;
+    border-radius: var(--radius);
+    border: 2px solid var(--gilt);
+    background: var(--gilt);
+    color: #231a05;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform .12s, background .12s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    background: #e4ba68;
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn.ghost {
+    background: transparent;
+    color: var(--vellum);
+    border-color: var(--ink-3);
+}
+
+.btn.ghost:hover {
+    border-color: var(--gilt);
+    background: var(--ink-2);
+}
+
+.btn.danger {
+    background: transparent;
+    color: var(--cinnabar);
+    border-color: var(--cinnabar);
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .8rem clamp(1rem, 4vw, 2.5rem);
+    border-bottom: 1px solid var(--ink-3);
+    background: var(--ink-2);
+}
+
+.topbar .brand {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--gilt);
+    text-decoration: none;
+    letter-spacing: .06em;
+}
+
+.topbar .who {
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    color: var(--vellum-dim);
+    font-size: .95rem;
+    text-align: right;
+}
+
+.topbar .who strong {
+    color: var(--vellum);
+}
+
+.topbar .btn {
+    padding: .35em .9em;
+    font-size: .9rem;
+}
+
+.page {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    padding: clamp(1.2rem, 4vw, 3rem) clamp(1rem, 4vw, 2.5rem) 4rem;
+}
+
+.page > h1 {
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    margin-bottom: .4rem;
+}
+
+.lede {
+    color: var(--vellum-dim);
+    max-width: 60ch;
+    margin-bottom: 2rem;
+}
+
+.panel {
+    background: var(--ink-2);
+    border: 1px solid var(--ink-3);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+}
+
+.field {
+    display: grid;
+    gap: .3rem;
+    margin-bottom: 1rem;
+}
+
+.field label {
+    font-weight: 500;
+    color: var(--vellum-dim);
+    font-size: .95rem;
+}
+
+.field input, .field select {
+    width: 100%;
+    padding: .6em .8em;
+    background: var(--ink);
+    border: 2px solid var(--ink-3);
+    border-radius: 8px;
+}
+
+.field input:focus, .field select:focus {
+    border-color: var(--gilt);
+    outline: none;
+}
+
+.field .error {
+    color: var(--cinnabar);
+    font-size: .9rem;
+    min-height: 1.1em;
+}
+
+.field .hint {
+    color: var(--vellum-dim);
+    font-size: .88rem;
+}
+
+.notice {
+    padding: .7em 1em;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--cinnabar);
+    color: #ffb3ae;
+    background: rgba(217,83,75,.12);
+}
+
+.notice[hidden] {
+    display: none;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@media (max-width: 560px) {
+    .topbar {
+        padding: .6rem 1rem;
+        gap: .6rem;
+    }
+
+    .topbar .brand {
+        font-size: 1rem;
+        letter-spacing: .04em;
+        white-space: nowrap;
+    }
+
+    .topbar .who {
+        gap: .6rem;
+        min-width: 0;
+        font-size: .82rem;
+    }
+
+    .topbar .who span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

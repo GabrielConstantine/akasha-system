@@ -1,0 +1,128 @@
+.entry {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+}
+
+.entry .artwork {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 3rem;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 45%, #2c2766 0%, var(--ink) 68%);
+    border-right: 1px solid var(--ink-3);
+}
+
+.sigil {
+    width: min(78%, 460px);
+    aspect-ratio: 1;
+    color: var(--gilt);
+}
+
+.sigil .ring-a {
+    transform-origin: 50% 50%;
+    animation: spin 90s linear infinite;
+}
+
+.sigil .ring-b {
+    transform-origin: 50% 50%;
+    animation: spin 140s linear infinite reverse;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.artwork .title-block {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 3rem;
+    text-align: center;
+    padding: 0 2rem;
+}
+
+.artwork h1 {
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    letter-spacing: .18em;
+    color: var(--gilt);
+}
+
+.artwork p {
+    color: var(--vellum-dim);
+    margin-top: .5rem;
+}
+
+.form-panel {
+    display: grid;
+    place-items: center;
+    padding: 2rem clamp(1rem, 5vw, 4rem);
+}
+
+.form-panel .box {
+    width: min(440px, 100%);
+}
+
+.tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--ink-3);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+}
+
+.tabs button {
+    padding: .7em;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    color: var(--vellum-dim);
+    font-weight: 700;
+}
+
+.tabs button[aria-selected="true"] {
+    background: var(--ink-3);
+    color: var(--vellum);
+}
+
+.form-panel h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 110px;
+    gap: .8rem;
+}
+
+.form-panel .btn {
+    width: 100%;
+    margin-top: .4rem;
+}
+
+@media (max-width: 820px) {
+    .entry {
+        grid-template-columns: 1fr;
+    }
+
+    .entry .artwork {
+        min-height: 280px;
+        padding: 1.5rem 1.5rem 6rem;
+        border-right: 0;
+        border-bottom: 1px solid var(--ink-3);
+    }
+
+    .sigil {
+        width: 170px;
+    }
+
+    .artwork .title-block {
+        bottom: 1.2rem;
+    }
+}

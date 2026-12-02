@@ -1,0 +1,456 @@
+.difficulty {
+    min-width: 0;
+    margin: 0 0 1.6rem;
+    padding: 0;
+    border: 0;
+}
+
+.difficulty legend {
+    margin-bottom: .6rem;
+    padding: 0;
+    font: 700 1.1rem var(--display);
+    color: var(--gilt);
+}
+
+.difficulty-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+    gap: .7rem;
+}
+
+.difficulty-option {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.difficulty-option input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+}
+
+.difficulty-card {
+    display: grid;
+    gap: .2rem;
+    height: 100%;
+    padding: .8rem 1rem;
+    border: 2px solid var(--ink-3);
+    border-radius: var(--radius);
+    background: var(--ink-2);
+    transition: border-color .15s, background .15s;
+}
+
+.difficulty-card small {
+    color: var(--vellum-dim);
+    font-size: .85rem;
+    line-height: 1.3;
+}
+
+.difficulty-option:hover .difficulty-card {
+    border-color: var(--gilt);
+}
+
+.difficulty-option input:checked + .difficulty-card {
+    border-color: var(--gilt);
+    background: var(--ink-3);
+}
+
+.difficulty-option input:focus-visible + .difficulty-card {
+    outline: 3px solid var(--gilt);
+    outline-offset: 2px;
+}
+
+.difficulty-card[data-difficulty="impossible"] b {
+    color: var(--cinnabar);
+}
+
+.difficulty-rule {
+    margin-top: .7rem;
+    color: var(--vellum-dim);
+    font-size: .92rem;
+}
+
+.themes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.theme {
+    display: block;
+    padding: 1.4rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: inherit;
+    border: 2px solid var(--ink-3);
+    background: var(--ink-2);
+    transition: border-color .15s, transform .15s;
+}
+
+.theme:hover {
+    transform: translateY(-3px);
+}
+
+.theme[data-theme="jujutsu"]:hover {
+    border-color: #d0323f;
+}
+
+.theme[data-theme="ralph"]:hover {
+    border-color: #e8c425;
+}
+
+.theme h2 {
+    font-size: 1.5rem;
+    margin: 1rem 0 .3rem;
+}
+
+.theme p {
+    color: var(--vellum-dim);
+}
+
+.fan {
+    display: flex;
+    justify-content: center;
+    height: 170px;
+}
+
+.fan img {
+    height: 100%;
+    aspect-ratio: 5/7;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 3px solid #000;
+    margin: 0 -14px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.5);
+}
+
+.fan img:nth-child(1) {
+    transform: rotate(-9deg) translateY(8px);
+}
+
+.fan img:nth-child(3) {
+    transform: rotate(9deg) translateY(8px);
+}
+
+.fan img:nth-child(2) {
+    z-index: 1;
+}
+
+@media (max-width: 700px) {
+    .themes {
+        grid-template-columns: 1fr;
+    }
+}
+
+body.memory-game {
+    --background: #2a0c10;
+    --plate: #7a1f29;
+    --border: #000;
+    --highlight: #f0b9a8;
+    background: var(--background);
+}
+
+body.memory-game[data-theme="jujutsu"] {
+    background: var(--background) url('/img/jujutsu/bg.jpg') center / cover fixed;
+}
+
+body.memory-game[data-theme="ralph"] {
+    --background: #2b2204;
+    --plate: #7a5a00;
+    --highlight: #ffe27a;
+    background: var(--background) url('/img/ralph/window.jpg') center / 380px;
+}
+
+.play-area {
+    width: min(1000px, 100%);
+    margin: 0 auto;
+    padding: 1.2rem 1rem 3rem;
+}
+
+.scoreboard {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-bottom: 1rem;
+    padding: .8rem 1rem;
+    background: var(--plate);
+    border: 3px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.scoreboard .player {
+    flex: 1 1 170px;
+    display: grid;
+    align-content: center;
+    min-width: 0;
+}
+
+.scoreboard .player small, .scoreboard .metric span {
+    color: var(--highlight);
+    font-size: .85rem;
+}
+
+.scoreboard .metric {
+    flex: 1 1 70px;
+    display: grid;
+    text-align: center;
+}
+
+.swap-notice {
+    margin: 0 0 .8rem;
+    padding: .5em .9em;
+    text-align: center;
+    border-radius: 8px;
+    border: 2px solid var(--gilt);
+    background: rgba(0,0,0,.72);
+    color: var(--vellum);
+}
+
+.scoreboard b {
+    font-size: 1.4rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: .6rem;
+    margin: 0 auto;
+}
+
+@media (min-width: 701px) {
+    .board {
+        max-width: max(420px, calc((100vh - 230px) * .86));
+        max-width: max(420px, calc((100dvh - 230px) * .86));
+    }
+}
+
+.card {
+    aspect-ratio: 5/7;
+    perspective: 800px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.card .inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform .4s;
+}
+
+.card.flipped .inner {
+    transform: rotateY(180deg);
+}
+
+.card .face {
+    position: absolute;
+    inset: 0;
+    border: 4px solid var(--border);
+    border-radius: 8px;
+    backface-visibility: hidden;
+    background: #ccc center / cover;
+    overflow: hidden;
+}
+
+.card .front {
+    transform: rotateY(180deg);
+}
+
+.card .front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card.matched .front {
+    filter: saturate(.2);
+    opacity: .75;
+}
+
+.card.matched {
+    cursor: default;
+}
+
+.card.error .face {
+    border-color: var(--cinnabar);
+}
+
+/* Jogada sem par que ainda não conta como erro (o jogador não tinha como saber). */
+.card.miss .face {
+    border-color: var(--gilt);
+}
+
+.card:focus-visible .back {
+    outline: 3px solid var(--gilt);
+    outline-offset: 2px;
+}
+
+dialog {
+    margin: auto;
+    width: min(560px, calc(100% - 2rem));
+    max-height: calc(100vh - 2rem);
+    overflow: auto;
+    padding: 1.5rem;
+    background: var(--ink-2);
+    color: var(--vellum);
+    border: 2px solid var(--gilt);
+    border-radius: 14px;
+}
+
+dialog::backdrop {
+    background: rgba(8, 6, 24, .8);
+}
+
+dialog h3 {
+    font-size: 1rem;
+    margin: 1.2rem 0 .5rem;
+    color: var(--gilt);
+}
+
+.result-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.result-header h2 {
+    font-size: 1.5rem;
+}
+
+.result-header p {
+    color: var(--vellum-dim);
+}
+
+.grade {
+    flex: none;
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    border: 3px solid var(--gilt);
+    border-radius: 50%;
+    font: 700 2.4rem var(--display);
+    color: var(--gilt);
+}
+
+.grade.lost {
+    border-color: var(--cinnabar);
+    color: var(--cinnabar);
+}
+
+.record {
+    margin-top: 1rem;
+    padding: .5em .9em;
+    border-radius: 8px;
+    background: rgba(76,176,138,.15);
+    border: 1px solid var(--jade);
+    color: #a8e6cd;
+}
+
+.record[hidden] {
+    display: none;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: .5rem;
+}
+
+.stats div {
+    padding: .5rem .7rem;
+    background: var(--ink);
+    border: 1px solid var(--ink-3);
+    border-radius: 8px;
+}
+
+.stats dt {
+    color: var(--vellum-dim);
+    font-size: .85rem;
+}
+
+.stats dd {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin-top: 1.4rem;
+}
+
+@media (max-width: 700px) {
+    .board {
+        grid-template-columns: repeat(4, 1fr);
+        gap: .4rem;
+    }
+
+    .scoreboard {
+        gap: .4rem;
+        padding: .6rem .7rem;
+    }
+
+    .scoreboard .player {
+        flex-basis: 100%;
+    }
+
+    .scoreboard .metric {
+        flex-basis: 54px;
+    }
+
+    .scoreboard .player small, .scoreboard .metric span {
+        font-size: .78rem;
+    }
+
+    .scoreboard b {
+        font-size: 1.1rem;
+    }
+
+    .play-area {
+        padding: .8rem .6rem 2rem;
+    }
+}
+
+/* Celular deitado: pouca altura, então o tabuleiro vira 10 colunas x 2 linhas. */
+@media (orientation: landscape) and (max-height: 500px) {
+    .board {
+        grid-template-columns: repeat(10, 1fr);
+        gap: .3rem;
+        max-width: min(100%, calc(((100vh - 150px) / 2) * 5 / 7 * 10 + 9 * .3rem));
+        max-width: min(100%, calc(((100dvh - 150px) / 2) * 5 / 7 * 10 + 9 * .3rem));
+    }
+
+    .scoreboard {
+        flex-wrap: nowrap;
+        align-items: center;
+        margin-bottom: .5rem;
+        padding: .4rem .7rem;
+    }
+
+    .scoreboard .player {
+        flex: 1 1 140px;
+    }
+
+    .scoreboard b {
+        font-size: 1rem;
+    }
+
+    .card .face {
+        border-width: 2px;
+        border-radius: 5px;
+    }
+}

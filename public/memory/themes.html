@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogo da Memória · Escolha o tema</title>
+  <link rel="icon" href="/img/ralph/icon.png">
+  <link rel="stylesheet" href="/css/akasha.css">
+  <link rel="stylesheet" href="/css/memory.css">
+</head>
+<body>
+<header id="topbar"></header>
+<main class="page">
+  <h1 id="title">Escolha o tema</h1>
+  <p class="lede" id="subtitle"></p>
+
+  <fieldset class="difficulty">
+    <legend>Dificuldade</legend>
+    <div class="difficulty-options" id="difficulty-options"></div>
+    <p class="difficulty-rule">Só conta erro quando você já tinha visto as duas cartas do par. Virar uma carta nova que não combina não pune.</p>
+  </fieldset>
+
+  <div class="themes" id="themes"></div>
+  <p><a class="btn ghost" href="/hub">Voltar aos projetos</a></p>
+</main>
+<script src="/js/common.js"></script>
+<script>
+(async () => {
+  const { user } = await Akasha.initPage();
+  document.getElementById('title').textContent = `${user.heroName}, qual tema vai jogar?`;
+  document.getElementById('subtitle').textContent = 'Seu nome, sua classe e suas pontuações acompanham você em qualquer tema.';
+  const { themes, difficulties } = await Akasha.api('/api/memory/themes');
+
+  // A última dificuldade escolhida fica salva neste navegador (se o armazenamento estiver bloqueado, usa "normal").
+  const STORAGE_KEY = 'akasha.memory.difficulty';
+  const readSaved = () => { try { return localStorage.getItem(STORAGE_KEY); } catch { return null; } };
+  const save = (value) => { try { localStorage.setItem(STORAGE_KEY, value); } catch { /* sem armazenamento: tudo bem */ } };
+  const saved = readSaved();
+  let selected = difficulties.some((difficulty) => difficulty.id === saved) ? saved : 'normal';
+
+  const optionsElement = document.getElementById('difficulty-options');
+  optionsElement.innerHTML = difficulties.map((difficulty) => `
+    <label class="difficulty-option">
+      <input type="radio" name="difficulty" value="${difficulty.id}" ${difficulty.id === selected ? 'checked' : ''}>
+      <span class="difficulty-card" data-difficulty="${difficulty.id}"><b>${difficulty.name}</b><small>${difficulty.description}</small></span>
+    </label>`).join('');
+
+  const themesElement = document.getElementById('themes');
+  themesElement.innerHTML = themes.map((theme) => `
+    <a class="theme" data-theme="${theme.id}" href="/memory/game?theme=${theme.id}&difficulty=${selected}">
+      <div class="fan">${theme.cards.slice(0, 3).map((card) => `<img src="${card.image}" alt="">`).join('')}</div>
+      <h2>${theme.name}</h2><p>${theme.description}</p>
+    </a>`).join('');
+
+  optionsElement.addEventListener('change', (event) => {
+    selected = event.target.value;
+    save(selected);
+    themesElement.querySelectorAll('a.theme').forEach((link) => {
+      link.href = `/memory/game?theme=${link.dataset.theme}&difficulty=${selected}`;
+    });
+  });
+})();
+</script>
+</body>
+</html>

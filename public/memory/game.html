@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogo da Memória</title>
+  <link rel="icon" href="/img/ralph/icon.png">
+  <link rel="stylesheet" href="/css/akasha.css">
+  <link rel="stylesheet" href="/css/memory.css">
+</head>
+<body class="memory-game">
+<header id="topbar"></header>
+<main class="play-area">
+  <div class="scoreboard" aria-live="off">
+    <div class="player"><strong id="player-name"></strong><small id="theme-name"></small></div>
+    <div class="metric"><span>Tempo</span><b id="timer">0s</b></div>
+    <div class="metric"><span>Jogadas</span><b id="moves">0</b></div>
+    <div class="metric"><span>Erros</span><b id="mistakes">0</b></div>
+    <div class="metric"><span>Pares</span><b id="pairs">0/10</b></div>
+    <div class="metric" id="metric-swap" hidden><span>Troca em</span><b id="swap-timer">0s</b></div>
+  </div>
+  <p class="swap-notice" id="swap-notice" role="status" aria-live="polite" hidden>As cartas trocaram de lugar! O que você viu não vale mais.</p>
+  <div class="board" id="board" aria-label="Tabuleiro de cartas"></div>
+</main>
+
+<dialog id="result-dialog" aria-labelledby="result-title">
+  <div class="result-header">
+    <div class="grade" id="result-grade" aria-label="Nota"></div>
+    <div><h2 id="result-title"></h2><p id="result-subtitle"></p></div>
+  </div>
+  <p class="record" id="result-record" hidden></p>
+  <h3>Estatísticas da partida</h3>
+  <dl class="stats" id="result-stats"></dl>
+  <h3 id="result-history-title">Seu histórico neste tema</h3>
+  <dl class="stats" id="result-history"></dl>
+  <p class="notice" id="result-error" hidden></p>
+  <div class="actions">
+    <button class="btn" id="btn-play-again" type="button">Jogar de novo</button>
+    <a class="btn ghost" href="/memory">Trocar tema ou dificuldade</a>
+    <a class="btn ghost" href="/hub">Projetos</a>
+  </div>
+</dialog>
+<script src="/js/common.js"></script>
+<script src="/js/memory-rules.js"></script>
+<script src="/js/memory.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "skills": {
+    "Guerreiro": [
+      { "name": "Ataque Simples",  "hitChance": 0.4,  "damage": 30, "kind": "physical", "attribute": "dexterity" },
+      { "name": "Ataque Poderoso", "hitChance": 0.6,  "damage": 20, "kind": "physical", "attribute": "dexterity" },
+      { "name": "Defesa Hábil",    "hitChance": 0.5,  "damage": 25, "kind": "physical", "attribute": "dexterity" },
+      { "name": "Ataque em área",  "hitChance": 0.7,  "damage": 15, "kind": "physical", "attribute": "dexterity" },
+      { "name": "Ataque duplo",    "hitChance": 0.65, "damage": 15, "kind": "physical", "attribute": "dexterity" }
+    ],
+    "Mago": [
+      { "name": "Fireball",                    "hitChance": 0.4,  "damage": 30, "kind": "magical", "attribute": "intelligence" },
+      { "name": "Mísseis Mágicos",             "hitChance": 0.5,  "damage": 25, "kind": "magical", "attribute": "intelligence" },
+      { "name": "Mísseis Mágicos Téleguiados", "hitChance": 0.65, "damage": 15, "kind": "magical", "attribute": "intelligence" },
+      { "name": "Explosion!!",                 "hitChance": 0.8,  "damage": 10, "kind": "magical", "attribute": "intelligence" }
+    ],
+    "Bruxo": [
+      { "name": "Maldição Sombria",            "hitChance": 0.7,  "damage": 15, "kind": "magical", "attribute": "charisma" },
+      { "name": "Invocação Infernal",          "hitChance": 0.6,  "damage": 20, "kind": "magical", "attribute": "charisma" },
+      { "name": "Rajada de Veneno",            "hitChance": 0.65, "damage": 15, "kind": "magical", "attribute": "charisma" },
+      { "name": "Tempestade de Chamas Negras", "hitChance": 0.8,  "damage": 10, "kind": "magical", "attribute": "charisma" }
+    ],
+    "Tank": [
+      { "name": "Bloqueio Defensivo", "hitChance": 0.6, "damage": 20, "kind": "physical", "attribute": "dexterity" },
+      { "name": "Investida Imponente", "hitChance": 0.7, "damage": 15, "kind": "physical", "attribute": "dexterity" },
+      { "name": "Blayblade",           "hitChance": 0.5, "damage": 25, "kind": "physical", "attribute": "dexterity" },
+      { "name": "Rompe-defesa",        "hitChance": 0.7, "damage": 15, "kind": "physical", "attribute": "dexterity" }
+    ],
+    "Assassino": [
+      { "name": "Ataque Furtivo",      "hitChance": 0.9,  "damage": 10, "kind": "physical", "attribute": "dexterity" },
+      { "name": "Esquiva Mortal",      "hitChance": 0.6,  "damage": 20, "kind": "physical", "attribute": "dexterity" },
+      { "name": "Corte entre sombras", "hitChance": 0.7,  "damage": 15, "kind": "physical", "attribute": "dexterity" },
+      { "name": "Invisibilidade",      "hitChance": 0.85, "damage": 10, "kind": "physical", "attribute": "dexterity" }
+    ]
+  }
+}

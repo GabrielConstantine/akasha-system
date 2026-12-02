@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akasha System · Cadastro</title>
+  <link rel="icon" href="/img/akasha-system.png">
+  <link rel="stylesheet" href="/css/akasha.css">
+  <link rel="stylesheet" href="/css/entry.css">
+</head>
+<body>
+<main class="entry">
+  <section class="artwork" aria-hidden="false">
+    <svg class="sigil" viewBox="0 0 200 200" fill="none" stroke="currentColor" role="img" aria-label="Sigilo do Akasha">
+      <g class="ring-a" stroke-width=".8">
+        <circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="86" stroke-dasharray="2 5"/>
+        <polygon points="100,12 176,144 24,144" /><polygon points="100,188 24,56 176,56" />
+      </g>
+      <g class="ring-b" stroke-width=".8" opacity=".7">
+        <circle cx="100" cy="100" r="64"/><circle cx="100" cy="100" r="58" stroke-dasharray="1 4"/>
+        <rect x="56" y="56" width="88" height="88"/><rect x="56" y="56" width="88" height="88" transform="rotate(45 100 100)"/>
+      </g>
+      <circle cx="100" cy="100" r="22" stroke-width="1.4"/><circle cx="100" cy="100" r="5" fill="currentColor"/>
+    </svg>
+    <div class="title-block">
+      <h1>AKASHA SYSTEM</h1>
+      <p>Um multiverso de possibilidades</p>
+    </div>
+  </section>
+
+  <section class="form-panel">
+    <div class="box">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tab-register" aria-selected="true" aria-controls="form-register">Cadastrar</button>
+        <button type="button" role="tab" id="tab-login" aria-selected="false" aria-controls="form-login">Entrar</button>
+      </div>
+
+      <form id="form-register" role="tabpanel" aria-labelledby="tab-register" novalidate>
+        <h2>Criar Usuário</h2>
+        <div class="notice" id="notice-register" hidden></div>
+        <div class="two-columns">
+          <div class="field"><label for="hero-name">Nome do herói</label><input id="hero-name" name="heroName" autocomplete="nickname" minlength="4" maxlength="40" required><span class="error" data-error="heroName"></span></div>
+          <div class="field"><label for="age">Idade</label><input id="age" name="age" type="number" min="8" inputmode="numeric" required><span class="error" data-error="age"></span></div>
+        </div>
+        <div class="field"><label for="username">Nome de usuário</label><input id="username" name="username" autocomplete="username" minlength="3" maxlength="25" autocapitalize="none" spellcheck="false" required>
+          <span class="hint">Usado para entrar. De 3 a 25 letras, números ou _.</span><span class="error" data-error="username"></span></div>
+        <div class="field"><label for="class-name">Classe</label><select id="class-name" name="className" required><option value="">Carregando…</option></select>
+          <span class="hint" id="class-hint">Ela define as habilidades usadas no RPG.</span><span class="error" data-error="className"></span></div>
+        <div class="field"><label for="password">Senha</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="6" required><span class="error" data-error="password"></span></div>
+        <button class="btn" type="submit">Criar registro e entrar</button>
+      </form>
+
+      <form id="form-login" role="tabpanel" aria-labelledby="tab-login" novalidate hidden>
+        <h2>Acessar Usuário</h2>
+        <div class="notice" id="notice-login" hidden></div>
+        <div class="field"><label for="login-username">Nome de usuário</label><input id="login-username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+        <div class="field"><label for="login-password">Senha</label><input id="login-password" name="password" type="password" autocomplete="current-password" required></div>
+        <button class="btn" type="submit">Entrar</button>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="/js/common.js"></script>
+<script src="/js/entry.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akasha System · Meus projetos</title>
+  <link rel="icon" href="/img/akasha-system.png">
+  <link rel="stylesheet" href="/css/akasha.css">
+  <link rel="stylesheet" href="/css/hub.css">
+</head>
+<body>
+<header id="topbar"></header>
+<main class="page">
+  <h1 id="title">Meus Projetos</h1>
+  <p class="lede" id="subtitle"></p>
+
+  <div class="volumes">
+    <a class="volume" href="/memory">
+      <div class="cover cover-memory">
+        <img src="/img/jujutsu/jujutsukaisen.jpg" alt="Capa do Jogo da Memória.">
+      </div>
+      <div class="content">
+        <h2>Jogo da Memória</h2>
+        <p>Escolha um tema e uma dificuldade e encontre todos os pares de personagens.</p>
+        <div class="footer"><span id="summary-memory"></span><b>Jogar</b></div>
+      </div>
+    </a>
+    <a class="volume" href="/ralph">
+      <div class="cover cover-ralph">
+        <img src="/img/ralph/detona-ralph.jpg" alt="Capa do jogo de reação Detona Ralph.">
+      </div>
+      <div class="content">
+        <h2>Jogo de Reação - Detona Ralph</h2>
+        <p>Jogo de reação: acerte o Ralph em 90 segundos sem machucar os outros personagens.</p>
+        <div class="footer"><span id="summary-ralph"></span><b>Jogar</b></div>
+      </div>
+    </a>
+    <a class="volume" href="/rpg">
+      <div class="cover cover-rpg">
+        <img src="/img/rpg/akasha-rpg.jpeg" alt="Capa do simulador rústico de RPG inspirado em D&D 5e.">
+      </div>
+      <div class="content">
+        <h2>Akasha RPG</h2>
+        <p>Vivencie uma simulação rústica de RPG inspirada em D&D 5e e adaptada para o sistema Akasha.</p>
+        <div class="footer"><span id="summary-rpg"></span><b>Jogar</b></div>
+      </div>
+    </a>
+  </div>
+</main>
+<script src="/js/common.js"></script>
+<script>
+(async () => {
+  const { user, summary } = await Akasha.initPage();
+  document.getElementById('title').textContent = `Bem-vindo, ${user.username}`;
+  document.getElementById('subtitle').textContent =
+    `Seu registro: @${user.username}, ${user.className}, ${user.age} anos. Os jogos usam esses dados e salvam suas pontuações.`;
+
+  const describeGame = (game) => (game.gamesPlayed
+    ? `Recorde ${game.bestScore} · ${game.gamesPlayed} partida${game.gamesPlayed > 1 ? 's' : ''}` : 'Nenhuma partida ainda');
+  document.getElementById('summary-memory').textContent = describeGame(summary.memory);
+  document.getElementById('summary-ralph').textContent = describeGame(summary.ralph);
+  document.getElementById('summary-rpg').textContent = summary.rpg.rankedMatches
+    ? `Rank ${summary.rpg.heroRank} · ${summary.rpg.rankedMatches} rankeadas` : `Rank ${summary.rpg.heroRank} · sem rankeadas`;
+})();
+</script>
+</body>
+</html>

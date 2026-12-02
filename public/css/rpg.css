@@ -1,0 +1,215 @@
+.rpg {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 1.2rem;
+    align-items: start;
+}
+
+.sheet h2, .rpg-arena h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+.sheet .name {
+    font: 700 1.8rem var(--display);
+}
+
+.sheet .subtitle {
+    color: var(--vellum-dim);
+    margin-bottom: 1.2rem;
+}
+
+.ranks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .6rem;
+    margin-bottom: 1.2rem;
+}
+
+.ranks div {
+    padding: .6rem .8rem;
+    background: var(--ink);
+    border: 1px solid var(--ink-3);
+    border-radius: 8px;
+}
+
+.ranks small {
+    display: block;
+    color: var(--vellum-dim);
+}
+
+.attributes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .6rem;
+    margin-bottom: 1.2rem;
+}
+
+.attributes div {
+    padding: .5rem .6rem;
+    text-align: center;
+    background: var(--ink);
+    border: 1px solid var(--ink-3);
+    border-radius: 8px;
+}
+
+.attributes small {
+    display: block;
+    color: var(--vellum-dim);
+    font-size: .8rem;
+}
+
+.attributes b {
+    font: 700 1.4rem var(--display);
+    color: var(--gilt);
+}
+
+.attributes span {
+    margin-left: .4rem;
+    color: var(--vellum-dim);
+}
+
+.skills small {
+    color: var(--vellum-dim);
+}
+
+.ranks b {
+    font: 700 1.3rem var(--display);
+    color: var(--gilt);
+}
+
+.bar {
+    height: 10px;
+    border-radius: 6px;
+    background: var(--ink);
+    border: 1px solid var(--ink-3);
+    overflow: hidden;
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    background: var(--gilt);
+    transition: width .5s;
+}
+
+.progress {
+    color: var(--vellum-dim);
+    font-size: .92rem;
+    margin: .4rem 0 1.2rem;
+}
+
+.skills {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: .5rem;
+}
+
+.skills li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .2rem .8rem;
+    font-size: .95rem;
+}
+
+.skills .bar {
+    grid-column: 1 / -1;
+    height: 6px;
+}
+
+.sheet h3 {
+    font-size: 1rem;
+    margin: 1.2rem 0 .6rem;
+    color: var(--gilt);
+}
+
+.rpg-result {
+    min-height: 150px;
+    margin: 1rem 0;
+    padding: 1.2rem;
+    text-align: center;
+    border-radius: var(--radius);
+    border: 2px dashed var(--ink-3);
+    display: grid;
+    align-content: center;
+    gap: .3rem;
+}
+
+.rpg-result.victory {
+    border: 2px solid var(--jade);
+    background: rgba(76,176,138,.12);
+}
+
+.rpg-result.defeat {
+    border: 2px solid var(--cinnabar);
+    background: rgba(217,83,75,.12);
+}
+
+.rpg-result strong {
+    font: 700 1.6rem var(--display);
+}
+
+.rpg-result.victory strong {
+    color: var(--jade);
+}
+
+.rpg-result.defeat strong {
+    color: var(--cinnabar);
+}
+
+.rpg-result .rank-up {
+    color: var(--gilt);
+    font-weight: 700;
+}
+
+.rpg-arena .btn.grande {
+    width: 100%;
+    font-size: 1.15rem;
+    padding: .9em;
+}
+
+.history {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+    display: grid;
+    gap: .35rem;
+}
+
+.history li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .4rem .7rem;
+    background: var(--ink);
+    border-left: 4px solid var(--ink-3);
+    border-radius: 4px;
+    font-size: .95rem;
+}
+
+.history li.victory {
+    border-left-color: var(--jade);
+}
+
+.history li.defeat {
+    border-left-color: var(--cinnabar);
+}
+
+.history li span:last-child {
+    color: var(--vellum-dim);
+    white-space: nowrap;
+}
+
+.rpg-footer {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: .6rem;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+    .rpg {
+        grid-template-columns: 1fr;
+    }
+}

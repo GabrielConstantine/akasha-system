@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+body.ralph {
+    --yellow: #dbbf1c;
+    --orange: #db421c;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    background: #000;
+}
+
+.ralph .hud {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: center;
+    gap: .8rem;
+    padding: .9rem;
+    background: #000;
+    border-bottom: 8px solid var(--yellow);
+}
+
+.ralph .hud div {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    font-size: .75rem;
+    color: var(--yellow);
+}
+
+.ralph .hud b {
+    color: var(--orange);
+    font-size: .95rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.ralph .hud img {
+    width: 28px;
+}
+
+.ralph .hud .btn {
+    font-family: inherit;
+    font-size: .7rem;
+    background: var(--orange);
+    border-color: var(--yellow);
+    color: #fff;
+}
+
+.ralph .hud .btn:hover {
+    background: #c09a1a;
+}
+
+.arena {
+    display: grid;
+    place-items: center;
+    min-height: calc(100vh - 140px);
+    min-height: calc(100dvh - 140px);
+    padding: 1rem;
+    background: #111 url('/img/ralph/back.png') center / 220px;
+}
+
+.windows {
+    display: grid;
+    grid-template-columns: repeat(4, var(--side));
+    gap: 8px;
+    padding: 8px;
+    background: var(--yellow);
+    border-radius: 10px;
+    --side: clamp(58px, min(21vw, 19vh), 130px);
+    --side: clamp(58px, min(21vw, 19dvh), 130px);
+    position: relative;
+}
+
+.window-cell {
+    width: var(--side);
+    aspect-ratio: 1;
+    padding: 0;
+    border: 3px solid #000;
+    background: #222 url('/img/ralph/window.jpg') center / cover;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.window-cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    visibility: hidden;
+}
+
+.playing .window-cell img {
+    visibility: visible;
+}
+
+.window-cell.correct {
+    outline: 4px solid var(--jade);
+}
+
+.window-cell.wrong {
+    outline: 4px solid var(--cinnabar);
+}
+
+.window-cell:disabled {
+    cursor: default;
+}
+
+.screen {
+    position: fixed;
+    inset: 0;
+    display: none;
+    place-items: center;
+    padding: 1rem;
+    background: rgba(0,0,0,.85);
+    z-index: 5;
+}
+
+.screen.open {
+    display: grid;
+}
+
+.screen .box {
+    width: min(520px, 100%);
+    padding: 1.5rem;
+    background: #181818;
+    border: 4px solid var(--yellow);
+    border-radius: 10px;
+    color: #fff;
+    line-height: 1.7;
+    font-size: .7rem;
+}
+
+.screen h2 {
+    color: var(--yellow);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    font-family: inherit;
+}
+
+.screen .stats {
+    margin: 1rem 0;
+}
+
+.screen .stats div {
+    background: #000;
+    border-color: #333;
+}
+
+.screen .stats dt {
+    font-size: .55rem;
+}
+
+.screen .stats dd {
+    font-size: .8rem;
+    color: var(--yellow);
+}
+
+.screen .actions .btn {
+    font-family: inherit;
+    font-size: .65rem;
+}
+
+.screen .notice {
+    font-size: .6rem;
+}
+
+.screen .record {
+    font-size: .6rem;
+}
+
+@media (max-width: 520px) {
+    .ralph .hud {
+        gap: .5rem;
+        padding: .6rem;
+        border-bottom-width: 6px;
+    }
+
+    .ralph .hud div {
+        font-size: .6rem;
+    }
+
+    .ralph .hud b {
+        font-size: .75rem;
+    }
+
+    .screen .box {
+        padding: 1rem;
+    }
+}
+
+/* Celular deitado: HUD compacto para sobrar altura para as 4 linhas de janelas. */
+@media (orientation: landscape) and (max-height: 500px) {
+    .ralph .hud {
+        flex-wrap: nowrap;
+        padding: .4rem .8rem;
+        border-bottom-width: 5px;
+    }
+
+    .arena {
+        min-height: 0;
+        padding: .5rem;
+    }
+
+    .screen {
+        align-items: start;
+        overflow-y: auto;
+    }
+}
